@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -26,7 +27,7 @@ public class Pasaporte {
     private LocalDate fechaEmision;
 
     //Programo un vínculo a la entidad padre, porque el hijo no puede vivir sin el padre
-    @OneToOne(cascade ={CascadeType.PERSIST, CascadeType.MERGE}) //acá le digo q cuando cree un pasaporte, también cree la persona, y cuando actualice el pasaporte, también actualice la persona
+    @OneToOne(cascade ={CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.LAZY) //acá le digo q cuando cree un pasaporte, también cree la persona, y cuando actualice el pasaporte, también actualice la persona
     @JoinColumn(name = "pasa_id_persona") //acá va a estar el ID de la persona a la q pertenece
     private Persona persona;
     
